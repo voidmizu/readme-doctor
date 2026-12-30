@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check your GitHub README for missing sections, get a completeness score and a suggested template. Runs entirely in your browser.">
+  <meta name="color-scheme" content="dark">
+  <title>README Doctor</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161b22'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%233fb950'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <h1 class="brand"><span class="brand__mark" aria-hidden="true">+</span> README Doctor</h1>
+      <p class="tagline">Diagnose your README. Everything stays in your browser.</p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section class="panel editor" aria-labelledby="editor-title">
+      <div class="panel__head">
+        <h2 id="editor-title">README.md</h2>
+        <div class="actions">
+          <label class="btn btn--ghost file-btn">
+            Open file
+            <input type="file" id="file-input" accept=".md,.markdown,.txt,text/markdown,text/plain">
+          </label>
+          <button type="button" class="btn btn--ghost" id="sample-btn">Load sample</button>
+          <button type="button" class="btn btn--ghost" id="clear-btn">Clear</button>
+        </div>
+      </div>
+      <label class="sr-only" for="markdown-input">Paste your README Markdown</label>
+      <textarea id="markdown-input" spellcheck="false" placeholder="# My Project&#10;&#10;Paste your README Markdown here, or drop a .md file..."></textarea>
+      <div class="editor__foot">
+        <span class="meta" id="input-stats">0 lines · 0 words</span>
+        <span class="meta hint">Ctrl / ⌘ + Enter</span>
+        <button type="button" class="btn btn--primary" id="analyze-btn">Analyze README</button>
+      </div>
+      <p class="notice" id="notice" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel report" aria-labelledby="report-title">
+      <div class="panel__head">
+        <h2 id="report-title">Diagnosis</h2>
+      </div>
+
+      <p class="empty" id="empty-state">Paste a README and select <strong>Analyze README</strong> to see your score.</p>
+
+      <div id="results" hidden tabindex="-1">
+        <p class="stale" id="stale" hidden>The text changed. Analyze again to update these results.</p>
+
+        <div class="score">
+          <div class="ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring__track" cx="60" cy="60" r="52"></circle>
+              <circle class="ring__value" id="ring-value" cx="60" cy="60" r="52" pathLength="100"></circle>
+            </svg>
+            <div class="ring__label"><span id="score-number">0</span><small>/ 100</small></div>
+          </div>
+          <div>
+            <p class="score__grade" id="score-grade"></p>
+            <p class="meta" id="score-summary" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <h3>Section checklist</h3>
+        <ul class="checklist" id="checklist"></ul>
+
+        <h3>Missing sections</h3>
+        <ul class="chips" id="missing-list"></ul>
+
+        <h3>Suggestions</h3>
+        <ul class="suggestions" id="suggestions"></ul>
+      </div>
+    </section>
+
+    <section class="panel template" id="template-panel" aria-labelledby="template-title" hidden>
+      <div class="panel__head">
+        <h2 id="template-title">Suggested README template</h2>
+        <div class="actions">
+          <div class="segmented" role="group" aria-label="Template type">
+            <button type="button" id="mode-complete" aria-pressed="true">Complete mine</button>
+            <button type="button" id="mode-blank" aria-pressed="false">Blank</button>
+          </div>
+          <button type="button" class="btn btn--primary" id="copy-btn">Copy template</button>
+        </div>
+      </div>
+      <p class="meta template__note" id="template-note"></p>
+      <label class="sr-only" for="template-output">Generated template</label>
+      <textarea id="template-output" readonly spellcheck="false"></textarea>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>MIT licensed · No APIs, no tracking, no dependencies.</p>
+  </footer>
+
+  <noscript><p class="wrap">README Doctor needs JavaScript to run.</p></noscript>
+  <script src="script.js"></script>
+</body>
+</html>
